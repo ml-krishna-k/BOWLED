@@ -1,0 +1,44 @@
+name: IndexNow notify
+
+# Fires on every GitHub Deployment status change — Vercel's GitHub
+# integration creates one of these and flips it to "success"/"failure" once
+# a deployment is actually live, which is what lets this wait for a real,
+# successful PRODUCTION deploy instead of just "a push happened" (a push can
+# still fail to build, or only produce a preview deployment).
+on:
+  deployment_status
+
+jobs:
+  notify:
+    # Vercel's GitHub integration tags production deployments with the
+    # environment name "Production" (preview deployments get a per-branch
+    # name instead) — this is what excludes preview deployments entirely.
+    if: >
+      github.event.deployment_status.state == 'success' &&
+      github.event.deployment.environment == 'Production'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Full history — the notify script diffs against whatever commit
+          # was last notified, which may be several deploys back.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # Persists indexnow/state.json (last-notified commit + URL set)
+      # across workflow runs. No database, no paid service — just GitHub's
+      # own build cache. A cache miss (first run, or eviction after 7 days
+      # of disuse) is handled gracefully by the script: it resubmits every
+      # known URL once, which is harmless.
+      - uses: actions/cache@v4
+        with:
+          path: indexnow/state.json
+          key: indexnow-state-v1
+
+      - name: Notify IndexNow of changed routes
+        env:
+          INDEXNOW_SHA: ${{ github.event.deployment.sha }}
+        run: node --experimental-strip-types scripts/indexnow-notify.mjs

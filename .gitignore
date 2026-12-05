@@ -59,3 +59,6 @@ coverage/
 # ---- Design source files (large binaries — keep out of git) -----------------
 *.fig
 .fig_preview/
+
+# ---- IndexNow notifier state (persisted via actions/cache, not git) --------
+indexnow/
