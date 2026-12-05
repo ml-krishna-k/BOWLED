@@ -26,10 +26,50 @@ import { BizHowItWorks } from '@/components/business/sections/BizHowItWorks'
 import { BizPilotOffer } from '@/components/business/sections/BizPilotOffer'
 import { BizQualityTrust } from '@/components/business/sections/BizQualityTrust'
 import { BizCoverage } from '@/components/business/sections/BizCoverage'
+import { BizFaq } from '@/components/business/sections/BizFaq'
 import { BizEnquiry } from '@/components/business/sections/BizEnquiry'
-import { Seo, SITE_ORIGIN, breadcrumbSchema } from '@/components/seo/Seo'
-import { BIZ_MENU, BIZ_SOLUTIONS, BIZ_ZONES } from '@/data/business'
+import { Seo, SITE_ORIGIN, breadcrumbSchema, faqPageSchema } from '@/components/seo/Seo'
+import { BIZ_FAQS, BIZ_MENU, BIZ_SOLUTIONS, BIZ_ZONES, MENU_ORDERING_TERMS, PRICING_TIERS } from '@/data/business'
 import { BRAND } from '@/lib/constants'
+
+/**
+ * Caterer entity — the same business as the home page's LocalBusiness/
+ * FoodEstablishment (`#business`), referenced by `@id` rather than
+ * restated, so search engines and AI answer systems resolve "Bowled" and
+ * "Sree Krishna Catering Service" to one consistent entity across both the
+ * student site and the corporate microsite (GEO: entity consistency).
+ * `Caterer` is itself a LocalBusiness subtype, so this adds the B2B
+ * service framing without contradicting the home page's identity.
+ */
+function corporateCatererSchema(): object {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Caterer',
+    '@id': `${SITE_ORIGIN}/#business`,
+    name: BRAND.name,
+    alternateName: 'Bowled for Business',
+    description:
+      'Bowled for Business is the corporate catering arm of Sree Krishna Catering Service, providing daily workplace meals, team lunches, coworking meal partnerships and event catering for offices across Chennai.',
+    url: `${SITE_ORIGIN}/business`,
+    telephone: '+91-9360113501',
+    email: BRAND.email,
+    parentOrganization: {
+      '@type': 'Organization',
+      name: BRAND.parentCompany,
+      foundingDate: String(BRAND.parentSince),
+    },
+    address: {
+      '@type': 'PostalAddress',
+      addressLocality: 'Chennai',
+      addressRegion: 'Tamil Nadu',
+      addressCountry: 'IN',
+    },
+    areaServed: BIZ_ZONES.map((z) => ({
+      '@type': 'Place',
+      name: `${z.name}, Chennai`,
+    })),
+  }
+}
 
 /**
  * Corporate service schema.
@@ -37,7 +77,7 @@ import { BRAND } from '@/lib/constants'
  * Deliberately omits `aggregateRating` — the student service has ratings
  * from real subscribers, the corporate programme does not, and attaching
  * borrowed review counts to a B2B service offer would be a fabricated
- * claim. Also omits `offers.price`: corporate rates are quoted per enquiry.
+ * claim.
  */
 function corporateServiceSchema(): object {
   return {
@@ -82,13 +122,19 @@ function corporateServiceSchema(): object {
   }
 }
 
-/** The launch collection, as a menu — no prices, matching the page. */
+/**
+ * The launch collection, as a menu — including the real per-tier pricing
+ * shown on the page itself (schema must match visible content). Each item
+ * carries one `Offer` per volume tier rather than a single price, since the
+ * page's own pricing switch means no single number is "the" price.
+ */
 function corporateMenuSchema(): object {
   return {
     '@context': 'https://schema.org',
     '@type': 'Menu',
     '@id': `${SITE_ORIGIN}/business#menu`,
     name: 'Bowled corporate menu collection',
+    description: MENU_ORDERING_TERMS,
     hasMenuSection: [
       {
         '@type': 'MenuSection',
@@ -99,6 +145,15 @@ function corporateMenuSchema(): object {
           description: m.includes,
           suitableForDiet:
             m.category === 'veg' ? 'https://schema.org/VegetarianDiet' : undefined,
+          offers: PRICING_TIERS.map((tier) => ({
+            '@type': 'Offer',
+            price: m.pricing[tier.id],
+            priceCurrency: 'INR',
+            eligibleQuantity: {
+              '@type': 'QuantitativeValue',
+              description: tier.volume,
+            },
+          })),
         })),
       },
     ],
@@ -149,12 +204,14 @@ export function BusinessLanding() {
         path="/business"
         ogType="website"
         schema={[
+          corporateCatererSchema(),
           corporateServiceSchema(),
           corporateMenuSchema(),
           breadcrumbSchema([
             { name: 'Bowled', path: '/' },
             { name: 'For Business', path: '/business' },
           ]),
+          faqPageSchema(BIZ_FAQS),
         ]}
       />
 
@@ -173,6 +230,7 @@ export function BusinessLanding() {
         <BizPilotOffer />
         <BizQualityTrust />
         <BizCoverage />
+        <BizFaq />
         <BizEnquiry />
       </main>
 

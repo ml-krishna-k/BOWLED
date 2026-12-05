@@ -9,14 +9,11 @@ Disallow: /admin/
 Disallow: /auth/otp
 Disallow: /scan/
 
-# Allow AI search agents (ChatGPT, Perplexity, Google AI Overviews,
-# You.com, Anthropic Claude) to crawl public marketing content.
-User-agent: GPTBot
-Allow: /
-Disallow: /app/
-Disallow: /admin/
-Disallow: /scan/
-
+# ---- AI crawlers — search/answer-time retrieval -----------------------------
+# These fetch pages live or near-live to answer a user's question (AI
+# Overviews, ChatGPT browsing, Perplexity answers, Claude web search). This is
+# functionally search indexing for an AI surface, not model training, so it's
+# allowed on the same terms as regular search crawlers.
 User-agent: ChatGPT-User
 Allow: /
 Disallow: /app/
@@ -27,17 +24,27 @@ Allow: /
 Disallow: /app/
 Disallow: /admin/
 
+User-agent: ClaudeBot
+Allow: /
+Disallow: /app/
+Disallow: /admin/
+
+# ---- AI crawlers — model training ------------------------------------------
+# These harvest content to train future models, unrelated to any specific
+# search query. Allowed here as a deliberate choice for AI-answer visibility
+# (GEO) — disallow these three specifically if that trade-off ever changes.
+User-agent: GPTBot
+Allow: /
+Disallow: /app/
+Disallow: /admin/
+Disallow: /scan/
+
 User-agent: Google-Extended
 Allow: /
 Disallow: /app/
 Disallow: /admin/
 
 User-agent: anthropic-ai
-Allow: /
-Disallow: /app/
-Disallow: /admin/
-
-User-agent: ClaudeBot
 Allow: /
 Disallow: /app/
 Disallow: /admin/
@@ -58,3 +65,7 @@ User-agent: MJ12bot
 Disallow: /
 
 Sitemap: https://bowled.store/sitemap.xml
+
+# Supplementary entity summary for AI assistants — not a ranking factor, not
+# a substitute for the crawlable HTML + schema.org data above.
+# https://bowled.store/llms.txt

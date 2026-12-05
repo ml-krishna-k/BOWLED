@@ -15,6 +15,7 @@ import { Container } from '@/components/ui/Container'
 import { BizCta } from '../BizCta'
 import { Reveal } from '../Reveal'
 import { BIZ_PILOT, ENQUIRY_INTENTS, buildWhatsAppLink, whatsappMessageFor } from '@/data/business'
+import { trackWhatsAppClick } from '@/lib/analytics'
 
 const PILOT_INTENT = ENQUIRY_INTENTS.find((i) => i.id === 'pilot') ?? ENQUIRY_INTENTS[0]
 
@@ -73,6 +74,7 @@ export function BizPilotOffer() {
                     href={buildWhatsAppLink(whatsappMessageFor(PILOT_INTENT))}
                     target="_blank"
                     rel="noreferrer"
+                    onClick={() => trackWhatsAppClick('pilot_offer')}
                     className="inline-flex h-14 w-full items-center justify-center gap-2 rounded-full border border-ivory-200/20 px-8 text-base font-medium text-ivory-100 transition-colors hover:border-brass-300/40 hover:bg-ivory-50/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron-400 focus-visible:ring-offset-2 focus-visible:ring-offset-forest-950 sm:w-auto"
                   >
                     WhatsApp Us

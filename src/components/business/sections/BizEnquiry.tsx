@@ -41,6 +41,7 @@ import {
 import { BRAND } from '@/lib/constants'
 import { cn } from '@/lib/cn'
 import { api, ApiError } from '@/lib/api'
+import { trackEnquirySubmit, trackPhoneClick, trackWhatsAppClick } from '@/lib/analytics'
 
 const PHONE_TEL = BRAND.phone.replace(/[^\d+]/g, '')
 
@@ -189,6 +190,7 @@ export function BizEnquiry() {
         },
       })
       setStatus('sent')
+      trackEnquirySubmit(intent)
     } catch (err) {
       // Backend unreachable/misconfigured — don't leave the visitor with a
       // dead button. Open their mail client with the same details instead.
@@ -251,6 +253,7 @@ export function BizEnquiry() {
               <div className="mt-9 space-y-3">
                 <a
                   href={`tel:${PHONE_TEL}`}
+                  onClick={() => trackPhoneClick('enquiry_header')}
                   className="group flex min-h-[64px] items-center justify-between gap-4 rounded-2xl border border-ivory-200/12 bg-ivory-50/[0.04] px-5 py-4 transition-colors hover:border-brass-300/40 hover:bg-ivory-50/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron-400 focus-visible:ring-offset-2 focus-visible:ring-offset-forest-950"
                 >
                   <span className="min-w-0">
@@ -497,12 +500,14 @@ export function BizEnquiry() {
                             href={buildWhatsAppLink(whatsappMessageFor(activeIntent, form.company))}
                             target="_blank"
                             rel="noreferrer"
+                            onClick={() => trackWhatsAppClick('enquiry_confirmation')}
                             className="inline-flex h-11 items-center justify-center rounded-full bg-[#25D366] px-5 text-sm font-medium text-forest-950 transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron-400 focus-visible:ring-offset-2 focus-visible:ring-offset-forest-950"
                           >
                             WhatsApp us
                           </a>
                           <a
                             href={`tel:${PHONE_TEL}`}
+                            onClick={() => trackPhoneClick('enquiry_confirmation')}
                             className="inline-flex h-11 items-center justify-center rounded-full border border-ivory-200/25 px-5 text-sm text-ivory-100 transition-colors hover:border-ivory-200/60 hover:bg-ivory-50/10"
                           >
                             Call {BRAND.phone}
@@ -530,6 +535,7 @@ export function BizEnquiry() {
                             href={buildWhatsAppLink(whatsappMessageFor(activeIntent, form.company))}
                             target="_blank"
                             rel="noreferrer"
+                            onClick={() => trackWhatsAppClick('enquiry_fallback')}
                             className="inline-flex h-11 items-center justify-center rounded-full bg-[#25D366] px-5 text-sm font-medium text-forest-950 transition-opacity hover:opacity-90"
                           >
                             WhatsApp us instead
@@ -543,6 +549,7 @@ export function BizEnquiry() {
                           </button>
                           <a
                             href={`tel:${PHONE_TEL}`}
+                            onClick={() => trackPhoneClick('enquiry_fallback')}
                             className="inline-flex h-11 items-center justify-center rounded-full border border-ivory-200/25 px-5 text-sm text-ivory-100 transition-colors hover:border-ivory-200/60 hover:bg-ivory-50/10"
                           >
                             Call {BRAND.phone}

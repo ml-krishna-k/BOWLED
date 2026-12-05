@@ -784,6 +784,52 @@ export const BIZ_COVERAGE_NOTE =
   'Bowled already cooks and delivers daily across Chennai, and the corporate service runs on that same citywide network — not a separate, narrower one. If your office sits outside the zones listed here, ask us anyway: we will tell you honestly whether we can serve it well.'
 
 /* ===========================================================================
+   09b — Corporate catering FAQ
+   ---------------------------------------------------------------------------
+   Answers only restate facts already shown elsewhere on this page (pricing
+   tiers, minimums, coverage, pilot terms, registrations) so the FAQPage
+   schema emitted alongside this section always matches visible content.
+   No claim here is new; every answer is traceable to BIZ_FACTS, BIZ_PILOT,
+   PRICING_TIERS or BIZ_ZONES.
+   ========================================================================= */
+
+export interface BizFaqItem {
+  q: string
+  a: string
+}
+
+export const BIZ_FAQS: BizFaqItem[] = [
+  {
+    q: 'What is the minimum order for corporate catering in Chennai?',
+    a: `${BIZ_FACTS.minOrderMeals} meals per delivery location, per meal slot — this applies to the standing programme and to the five-day pilot. Orders are priced across three volume tiers: ${PRICING_TIERS.map((t) => `${t.label} (${t.volume})`).join(', ')}.`,
+  },
+  {
+    q: 'Which areas of Chennai does Bowled deliver to for office lunches?',
+    a: `Citywide, on the same delivery network Bowled already runs daily — including ${BIZ_ZONES.map((z) => z.name).join(', ')}. If your office is elsewhere in Chennai, ask us directly rather than assuming we don't reach it.`,
+  },
+  {
+    q: 'What does the five-day workplace pilot include?',
+    a: `A paid, no-commitment trial: ${BIZ_PILOT.terms.map((t) => `${t.label.toLowerCase()} — ${t.value.toLowerCase()}`).join('; ')}. ${BIZ_PILOT.disclaimer}`,
+  },
+  {
+    q: 'How much notice does Bowled need to confirm a corporate order?',
+    a: `${BIZ_FACTS.minAdvanceNoticeHours} hours' notice to confirm headcount and lock the kitchen slot. This can flex for larger orders booked further ahead.`,
+  },
+  {
+    q: 'Is Bowled for Business registered to trade?',
+    a: `Yes — ${BIZ_FACTS.registrations}. The business operates as a proprietorship led by ${BIZ_FACTS.proprietor}, trading as ${BRAND.parentCompany}.`,
+  },
+  {
+    q: 'What meal formats are available for office catering?',
+    a: 'Vegetarian, egg and chicken options, as individual boxed meals or combo formats (chapati/rice pairings, biryani combos), sized for a single-day booking or a recurring daily programme.',
+  },
+  {
+    q: "What is Bowled's daily production capacity?",
+    a: `The kitchen has been operational since ${BIZ_FACTS.kitchenOperationalSince}, currently running ${BIZ_FACTS.capacityPerDayCurrent} meals a day with headroom to scale to ${BIZ_FACTS.capacityPerDayScalableTo}, staffed by a ${BIZ_FACTS.operationalStaff}-person kitchen team. The largest single order completed to date was ${BIZ_FACTS.largestCompletedOrder.toLocaleString('en-IN')} meals.`,
+  },
+]
+
+/* ===========================================================================
    10 — Enquiry
    ========================================================================= */
 
@@ -872,6 +918,7 @@ export const BIZ_NAV_LINKS = [
   { label: 'Menu', href: '#menu' },
   { label: 'Five-day pilot', href: '#pilot' },
   { label: 'Coverage', href: '#coverage' },
+  { label: 'FAQ', href: '#faq' },
 ] as const
 
 /** Anchor the whole page converges on. */

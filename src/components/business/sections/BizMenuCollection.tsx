@@ -32,6 +32,7 @@ import {
   type MenuType,
   type PricingTierId,
 } from '@/data/business'
+import { trackMenuDownload } from '@/lib/analytics'
 import { cn } from '@/lib/cn'
 
 type DietFilter = 'all' | MenuCategory
@@ -346,6 +347,7 @@ export function BizMenuCollection() {
                   target="_blank"
                   rel="noreferrer"
                   download
+                  onClick={() => trackMenuDownload(d.label)}
                   className="inline-flex h-12 items-center gap-2 rounded-full border border-forest-900/15 px-5 text-sm font-medium text-forest-900 transition-colors hover:border-forest-900/35 hover:bg-forest-50"
                 >
                   <svg aria-hidden viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">

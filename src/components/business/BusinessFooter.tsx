@@ -11,6 +11,7 @@ import { Container } from '@/components/ui/Container'
 import { Logo } from '@/components/ui/Logo'
 import { BRAND } from '@/lib/constants'
 import { BIZ_NAV_LINKS, BIZ_ZONES } from '@/data/business'
+import { trackPhoneClick } from '@/lib/analytics'
 import { BizCta } from './BizCta'
 
 const PHONE_TEL = BRAND.phone.replace(/[^\d+]/g, '')
@@ -72,6 +73,7 @@ export function BusinessFooter() {
             </a>
             <a
               href={`tel:${PHONE_TEL}`}
+              onClick={() => trackPhoneClick('business_footer')}
               className="group flex min-h-[64px] items-center justify-between gap-4 rounded-2xl border border-ivory-200/12 bg-ivory-50/[0.04] px-5 py-4 transition-colors hover:border-brass-300/40 hover:bg-ivory-50/[0.07] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-saffron-400 focus-visible:ring-offset-2 focus-visible:ring-offset-forest-950"
             >
               <span className="min-w-0">
