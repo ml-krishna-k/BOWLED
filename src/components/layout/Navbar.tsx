@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { Container } from '@/components/ui/Container'
 import { Button } from '@/components/ui/Button'
 import { Logo } from '@/components/ui/Logo'
@@ -65,6 +65,22 @@ export function Navbar() {
           </ul>
 
           <div className="hidden md:flex items-center gap-2">
+            {/* Cross-segment entry point. Forest-green rather than saffron so
+                it reads as "a different place", not a competing CTA — and the
+                ↗ signals a shift of context rather than an in-page jump. */}
+            <Link
+              to="/business"
+              className="group inline-flex items-center gap-1.5 rounded-full bg-forest-900 px-4 py-2 text-sm font-medium text-ivory-50 shadow-soft transition-[background,box-shadow,transform] duration-300 hover:bg-forest-800 hover:shadow-card active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-forest-500 focus-visible:ring-offset-2 focus-visible:ring-offset-cream-50"
+            >
+              For Business
+              <span
+                aria-hidden
+                className="text-brass-300 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+              >
+                ↗
+              </span>
+            </Link>
+
             {isAuthenticated ? (
               <>
                 {isAdmin && <Badge tone="ink">Admin</Badge>}
@@ -118,6 +134,22 @@ export function Navbar() {
 
         {open && (
           <div className="mt-2 md:hidden card-glass-strong rounded-3xl shadow-card p-3 space-y-0.5 animate-fade-up">
+            {/* For Business leads the mobile sheet — a corporate visitor on a
+                phone should not have to scroll a student menu to find it. */}
+            <Link
+              to="/business"
+              onClick={() => setOpen(false)}
+              className="mb-1.5 flex items-center justify-between gap-3 rounded-2xl bg-forest-900 px-4 py-3.5 text-ivory-50 transition-colors active:bg-forest-800"
+            >
+              <span className="min-w-0">
+                <span className="block text-[9px] font-semibold uppercase tracking-[0.2em] text-brass-300">
+                  Corporate catering
+                </span>
+                <span className="mt-0.5 block text-base font-medium">For Business</span>
+              </span>
+              <span aria-hidden className="shrink-0 text-brass-300">↗</span>
+            </Link>
+
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}

@@ -7,7 +7,9 @@ const PILLARS = [
   { stat: '20+', label: 'Years feeding Chennai · since 2006' },
   { stat: '300+', label: 'Students eating with us daily' },
   { stat: '< 2hrs', label: 'From cook to delivery, every meal' },
-  { stat: '4', label: 'Chennai kitchens · all FSSAI Grade A' },
+  // Was "all FSSAI Grade A" — certification is not yet verified, so the
+  // claim is dropped in favour of something we can actually stand behind.
+  { stat: '4', label: 'Chennai kitchens, each led by a named cook' },
 ]
 
 export function KitchenTrust() {

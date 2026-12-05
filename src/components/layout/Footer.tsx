@@ -34,6 +34,18 @@ const COLUMNS = [
     ],
   },
   {
+    title: 'For business',
+    // Corporate entry points. The query strings land the visitor on the
+    // /business enquiry form with the matching requirement pre-selected.
+    links: [
+      { label: 'Bowled for Business', href: '/business' },
+      { label: 'Corporate catering Chennai', href: '/business#solutions' },
+      { label: 'Office lunch programmes', href: '/business?intent=daily-meals#enquire' },
+      { label: 'Five-day workplace pilot', href: '/business?intent=pilot#enquire' },
+      { label: 'Book a tasting', href: '/business?intent=tasting#enquire' },
+    ],
+  },
+  {
     title: 'Company',
     links: [
       { label: 'Our chefs', href: '#kitchen' },
@@ -102,7 +114,7 @@ export function Footer() {
             lineage column spans both columns at the top so the link grid
             below it is symmetrical. md goes to 3-col, lg unfolds to the
             full 5-col desktop layout. */}
-        <div className="grid gap-x-6 gap-y-8 sm:gap-y-10 py-8 sm:py-12 lg:py-16 grid-cols-2 md:grid-cols-3 lg:grid-cols-5">
+        <div className="grid gap-x-6 gap-y-8 sm:gap-y-10 py-8 sm:py-12 lg:py-16 grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
           {/* Lineage column — full row on small/tablet, single column on lg */}
           <div className="col-span-2 md:col-span-3 lg:col-span-1 space-y-2.5">
             <p className="text-eyebrow text-ink-900">Our story</p>
@@ -152,7 +164,10 @@ export function Footer() {
           <div className="flex flex-wrap gap-x-4 sm:gap-x-5 gap-y-2">
             <a href="#" className="hover:text-ink-900 transition-colors">Privacy</a>
             <a href="#" className="hover:text-ink-900 transition-colors">Terms</a>
-            <a href="#" className="hover:text-ink-900 transition-colors">FSSAI Lic. 12345678901234</a>
+            {/* The placeholder "FSSAI Lic. 12345678901234" has been removed —
+                it was a fabricated number. Put the real registration here
+                once it exists and is verified; until then, printing none is
+                more honest than printing a fake one. */}
           </div>
         </div>
       </Container>

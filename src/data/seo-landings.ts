@@ -374,7 +374,7 @@ export const LANDINGS: SeoLanding[] = [
         eyebrow: 'The kitchens behind the food',
         heading: 'Four neighbourhood kitchens, one cook per kitchen',
         paragraphs: [
-          'Bowled runs out of four kitchens across Chennai — one each in Adyar, Velachery, T. Nagar and OMR (Thoraipakkam). Each kitchen has a head cook with a name and a face. Saraswathi Akka in Adyar specialises in Tamil home cooking — her sambar is the standard the rest of us are measured against. Padma Aunty in Velachery handles South Indian classics. Chef Anil at OMR does North-South fusion. Meera Akka in T. Nagar brings Chettinad and coastal specials. All four kitchens are FSSAI Grade A audited quarterly.',
+          'Bowled runs out of four kitchens across Chennai — one each in Adyar, Velachery, T. Nagar and OMR (Thoraipakkam). Each kitchen has a head cook with a name and a face. Saraswathi Akka in Adyar specialises in Tamil home cooking — her sambar is the standard the rest of us are measured against. Padma Aunty in Velachery handles South Indian classics. Chef Anil at OMR does North-South fusion. Meera Akka in T. Nagar brings Chettinad and coastal specials.',
           'We deliberately keep batch sizes under fifty meals per cook. Mass-canteen kitchens cook for hundreds at a time, which is where quality starts to drop — you cannot taste-correct a 200-litre pot of sambar mid-cook. Small batches, multiple kitchens, one cook per batch.',
         ],
       },
@@ -793,7 +793,7 @@ export const LANDINGS: SeoLanding[] = [
       },
       {
         q: 'Where does the food come from?',
-        a: 'Cooked in four FSSAI Grade A kitchens across Chennai — Adyar (Saraswathi Akka), Velachery (Padma Aunty), OMR Thoraipakkam (Chef Anil), and T. Nagar (Meera Akka). Each kitchen cooks under fifty plates per batch.',
+        a: 'Cooked in four kitchens across Chennai — Adyar (Saraswathi Akka), Velachery (Padma Aunty), OMR Thoraipakkam (Chef Anil), and T. Nagar (Meera Akka). Each kitchen cooks under fifty plates per batch.',
       },
       {
         q: 'How is the food delivered?',

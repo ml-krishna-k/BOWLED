@@ -12,6 +12,7 @@ import groupRouter from './routes/group.js'
 import menuRouter from './routes/menu.js'
 import uploadRouter from './routes/upload.js'
 import qrRouter from './routes/qr.js'
+import businessRouter, { businessAdminRouter } from './routes/business.js'
 
 async function start(): Promise<void> {
   // Startup visibility — surface the resolved allow-list BEFORE Mongo
@@ -83,6 +84,8 @@ async function start(): Promise<void> {
   app.use('/api/menu', menuRouter)
   app.use('/api/upload', uploadRouter)
   app.use('/api/qr', qrRouter)
+  app.use('/api/business', businessRouter)
+  app.use('/api/admin', businessAdminRouter)
 
   if (config.upi.id) {
     console.log(`✓ UPI payments active (${config.upi.id} · ${config.upi.name})`)

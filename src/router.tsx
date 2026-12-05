@@ -12,6 +12,9 @@ import { LANDINGS } from '@/data/seo-landings'
  * never loading these on the landing page. Each route is bundled into its
  * own chunk by Vite. */
 const ScanPage              = lazy(() => import('@/pages/Scan').then((m) => ({ default: m.ScanPage })))
+// Bowled for Business — the corporate microsite. Lazy so the student landing
+// page never downloads the corporate layout, sections or enquiry form.
+const BusinessLanding       = lazy(() => import('@/pages/business/BusinessLanding').then((m) => ({ default: m.BusinessLanding })))
 const LoginPage             = lazy(() => import('@/pages/auth/Login').then((m) => ({ default: m.LoginPage })))
 const AppShell              = lazy(() => import('@/pages/app/AppShell').then((m) => ({ default: m.AppShell })))
 const Dashboard             = lazy(() => import('@/pages/app/Dashboard').then((m) => ({ default: m.Dashboard })))
@@ -60,6 +63,12 @@ export const router = createBrowserRouter([
     path: `/${l.slug}`,
     element: <LocalSeoLanding slug={l.slug} />,
   })),
+
+  // Corporate microsite — public, no auth. Its own nav, layout and footer.
+  { path: '/business', element: withSuspense(<BusinessLanding />) },
+  // Common inbound variants people type or link; all land on /business.
+  { path: '/for-business', element: <Navigate to="/business" replace /> },
+  { path: '/corporate', element: <Navigate to="/business" replace /> },
 
   // Public rider scan endpoint — no auth, JWT in the URL is the auth.
   { path: '/scan/:token', element: withSuspense(<ScanPage />) },

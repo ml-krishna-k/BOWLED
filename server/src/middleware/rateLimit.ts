@@ -30,3 +30,16 @@ export const googleAuthIpLimiter = rateLimit({
   limit: 20,
   message: { error: 'Too many sign-in attempts. Please wait a minute and try again.' },
 })
+
+/**
+ * Per-IP cap on POST /api/business/enquiries. No auth gate at all on this
+ * route (it's a public lead form), so this is the only thing standing
+ * between it and a scripted flood. A real company submits this once in a
+ * blue moon — 5/15min per IP is generous for a human and tight for a bot.
+ */
+export const corporateEnquiryIpLimiter = rateLimit({
+  ...COMMON,
+  windowMs: 15 * 60_000,
+  limit: 5,
+  message: { error: 'Too many enquiries from this network. Please try again later, or WhatsApp us directly.' },
+})

@@ -11,6 +11,7 @@ import { ParentTrust } from '@/components/sections/ParentTrust'
 import { Testimonials } from '@/components/sections/Testimonials'
 import { KitchenTrust } from '@/components/sections/KitchenTrust'
 import { AppPreview } from '@/components/sections/AppPreview'
+import { BusinessPromo } from '@/components/sections/BusinessPromo'
 import { FAQ } from '@/components/sections/FAQ'
 import { CTA } from '@/components/sections/CTA'
 import { Seo, localBusinessSchema, faqPageSchema } from '@/components/seo/Seo'
@@ -43,6 +44,8 @@ export function Home() {
         <Testimonials />
         <KitchenTrust />
         <AppPreview />
+        {/* Cross-segment band — routes corporate visitors to /business. */}
+        <BusinessPromo />
         <FAQ />
         <CTA />
       </main>

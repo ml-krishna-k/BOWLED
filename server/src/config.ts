@@ -78,6 +78,21 @@ export const config = {
     id:   (process.env.BUSINESS_UPI_ID ?? '').trim(),
     name: (process.env.BUSINESS_NAME ?? 'Bowled').trim(),
   },
+
+  /* ---------- SMTP (corporate enquiry notification email) ---------- */
+  // Any standard SMTP account works — Gmail with an App Password, a
+  // transactional provider's SMTP relay, etc. When unset, enquiries still
+  // save to Mongo; only the "new enquiry" email notification is skipped.
+  smtp: {
+    host: (process.env.SMTP_HOST ?? '').trim(),
+    port: Number(process.env.SMTP_PORT ?? 587),
+    secure: (process.env.SMTP_SECURE ?? 'false').trim().toLowerCase() === 'true',
+    user: (process.env.SMTP_USER ?? '').trim(),
+    pass: (process.env.SMTP_PASS ?? '').trim(),
+    // Where the "new corporate enquiry" notification is sent. Defaults to
+    // the business inbox so no extra env var is required to get started.
+    notifyTo: (process.env.BUSINESS_NOTIFY_EMAIL ?? 'bkdbowled@gmail.com').trim(),
+  },
 }
 
 export function isGoogleAuthEnabled(): boolean {
@@ -86,6 +101,10 @@ export function isGoogleAuthEnabled(): boolean {
 
 export function isCloudinaryEnabled(): boolean {
   return !!(config.cloudinary.cloudName && config.cloudinary.apiKey && config.cloudinary.apiSecret)
+}
+
+export function isMailerEnabled(): boolean {
+  return !!(config.smtp.host && config.smtp.user && config.smtp.pass)
 }
 
 /* ---------- Startup validation + visibility ---------------------------- */
@@ -121,4 +140,10 @@ if (isCloudinaryEnabled()) {
     !config.cloudinary.apiSecret && 'CLOUDINARY_API_SECRET',
   ].filter(Boolean).join(', ')
   console.warn(`! Cloudinary disabled — missing: ${missing}. Image uploads will 503.`)
+}
+
+if (isMailerEnabled()) {
+  console.log(`✓ SMTP configured (${config.smtp.host}:${config.smtp.port}) — enquiry notifications → ${config.smtp.notifyTo}`)
+} else {
+  console.warn('! SMTP not configured — corporate enquiries will still save to Mongo, but no notification email will be sent.')
 }

@@ -361,3 +361,122 @@ body {
 @utility delay-400 { animation-delay: 400ms; }
 @utility delay-500 { animation-delay: 500ms; }
 @utility delay-700 { animation-delay: 700ms; }
+
+/* -----------------------------------------------------------------------------
+   Bowled for Business — corporate design tokens
+   ---------------------------------------------------------------------------
+   The student brand is cream + saffron, warm and informal. The corporate
+   brand runs a deeper, quieter register: forest green is the ground, ivory
+   is the paper, saffron is reserved strictly for CTAs, brass carries accents
+   on dark surfaces where saffron reads too hot.
+
+   Scoped by convention — these tokens are only referenced under /business
+   and in the corporate promo on the homepage. Nothing here overrides an
+   existing token, so the student surfaces are untouched.
+----------------------------------------------------------------------------- */
+@theme {
+  /* Forest — corporate ground. 950/900 carry the dark bookend sections. */
+  --color-forest-50:  #f0f6f1;
+  --color-forest-100: #dbeade;
+  --color-forest-200: #b6cfbd;
+  --color-forest-300: #7fa98c;
+  --color-forest-500: #336b44;
+  --color-forest-600: #265235;
+  --color-forest-700: #1e4029;
+  --color-forest-800: #17301f;
+  --color-forest-900: #122117;
+  --color-forest-950: #0b1710;
+
+  /* Ivory — corporate paper. Cooler and flatter than cream-50. */
+  --color-ivory-50:  #fdfbf6;
+  --color-ivory-100: #f8f3e9;
+  --color-ivory-200: #efe7d7;
+  --color-ivory-300: #e2d6bf;
+
+  /* Brass — natural metallic accent for dark surfaces. */
+  --color-brass-200: #ecd9ae;
+  --color-brass-300: #d9b36c;
+  --color-brass-500: #b88c3e;
+
+  /* Corporate shadows — cooler, deeper, less orange bloom. */
+  --shadow-biz:       0 1px 2px rgba(11, 23, 16, 0.06), 0 18px 48px -20px rgba(11, 23, 16, 0.22);
+  --shadow-biz-lift:  0 1px 2px rgba(11, 23, 16, 0.08), 0 32px 70px -26px rgba(11, 23, 16, 0.34);
+  --shadow-biz-glow:  0 26px 70px -28px rgba(245, 106, 27, 0.45);
+}
+
+/* Grain for dark forest surfaces — the warm bg-grain disappears on dark. */
+@utility bg-grain-dark {
+  background-image:
+    radial-gradient(rgba(236, 217, 174, 0.055) 1px, transparent 1px),
+    radial-gradient(rgba(236, 217, 174, 0.035) 1px, transparent 1px);
+  background-size: 24px 24px, 12px 12px;
+  background-position: 0 0, 12px 12px;
+}
+
+/* Hairline divider tuned for dark surfaces. */
+@utility hairline-dark {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(236, 217, 174, 0.14) 18%,
+    rgba(236, 217, 174, 0.26) 50%,
+    rgba(236, 217, 174, 0.14) 82%,
+    transparent 100%
+  );
+  height: 1px;
+}
+
+/* Corporate eyebrow — same rhythm as text-eyebrow, brass instead of saffron
+   so it sits correctly on forest. */
+@utility text-eyebrow-biz {
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-brass-300);
+}
+
+/* Chapter numeral for the 01–10 spine. */
+@utility text-chapter-biz {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.02em;
+}
+
+/* -----------------------------------------------------------------------------
+   Scroll choreography
+   ---------------------------------------------------------------------------
+   Paired utilities driven by an IntersectionObserver in
+   components/business/Reveal.tsx. Deliberately CSS rather than a JS animation
+   library: the corporate landing page is a conversion surface where payload
+   is the lever, and transform/opacity transitions are composited on the GPU.
+
+   `prefers-reduced-motion` is handled by the global rule near the top of this
+   file, which collapses transition-duration to ~0 — the element still ends in
+   its final state, so content never stays hidden.
+----------------------------------------------------------------------------- */
+@utility reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity 900ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 900ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+@utility reveal-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Slower, larger-travel variant for hero + full-bleed imagery. */
+@utility reveal-slow {
+  opacity: 0;
+  transform: translateY(32px) scale(0.985);
+  transition:
+    opacity 1300ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 1300ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}

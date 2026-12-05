@@ -13,7 +13,7 @@ export function AdminKitchens() {
       <PageHeader
         eyebrow="Partner kitchens"
         title="Four kitchens. One city."
-        description="All FSSAI Grade A. Local home-cooks running their own kitchens, audited monthly."
+        description="Local home-cooks running their own kitchens across Chennai."
       />
 
       <div className="mt-8 grid gap-5 md:grid-cols-2">

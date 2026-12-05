@@ -137,6 +137,36 @@ export const uploadImageSchema = z.object({
   folder: z.string().trim().max(120).optional(),
 })
 
+/* ---------- Bowled for Business — corporate enquiry ---------- */
+
+const corporateEnquiryIntentSchema = z.enum([
+  'tasting',
+  'pricing',
+  'pilot',
+  'daily-meals',
+  'team-lunch',
+  'coworking',
+  'event',
+])
+
+export const corporateEnquirySchema = z.object({
+  intent: corporateEnquiryIntentSchema,
+  company: z.string().trim().min(2, 'Company name is too short').max(200),
+  person: z.string().trim().min(2, 'Name is too short').max(120),
+  email: z.string().trim().toLowerCase().email('Enter a valid email').max(200),
+  phone: phoneSchema,
+  location: z.string().trim().min(2, 'Location is too short').max(80),
+  volume: z.string().trim().min(2, 'Select an expected volume').max(80),
+  notes: z.string().trim().max(2000).optional().or(z.literal('')),
+  // Honeypot — a real user never fills this in (it's visually hidden in the
+  // form). Any non-empty value here means a bot filled every field blindly.
+  website: z.string().max(200).optional().or(z.literal('')),
+})
+
+export const updateCorporateEnquiryStatusSchema = z.object({
+  status: z.enum(['new', 'contacted', 'closed']),
+})
+
 /* ---------- Menu override ---------- */
 
 export const dayIdxSchema = z.coerce.number().int().min(0).max(6)

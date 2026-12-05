@@ -1,7 +1,10 @@
 import { Container } from '@/components/ui/Container'
 
 const ITEMS = [
-  'FSSAI certified kitchens',
+  // Was "FSSAI certified kitchens" — removed: certification is not yet
+  // verified, and an unverified compliance claim is a liability, not a
+  // selling point. Swapped for a claim we can actually stand behind.
+  'Same kitchen team since 2006',
   '✦',
   'Cooked daily, never reheated',
   '✦',

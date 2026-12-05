@@ -117,7 +117,7 @@ export function localBusinessSchema(): object {
     foundingDate: '2025-05-05',
     parentOrganization: {
       '@type': 'Organization',
-      name: 'Sree Krishna Catering',
+      name: 'Sree Krishna Catering Service',
       foundingDate: '2006',
     },
     telephone: '+91-9360113501',
