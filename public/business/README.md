@@ -66,7 +66,6 @@ Nothing in the components needs editing.
 | `solution-coworking` | 4/3 | Coworking pantry or cafe counter with a Bowled service set-up and signage card. |
 | `solution-events` | 4/3 | Training-room side table, neat boxed or platter spread. |
 | `kitchen-line` | 16/9 | Wide of the working kitchen line. **Must be a real Bowled / Sree Krishna kitchen — never stock.** |
-| `coverage-omr` | 21/9 | OMR streetscape or skyline establishing the corridor. Shoot it or license it properly. |
 
 ## Release consents
 

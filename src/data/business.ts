@@ -67,9 +67,6 @@ export const BIZ_FACTS = {
    that specifically depicts a coworking floor or an event setup, so they
    reuse a real dish photograph instead of staying empty; their `alt` text
    describes only the food, never a location the camera didn't see.
-   `coverage` (a Chennai streetscape) remains a reserved slot — no street
-   photography exists, and fabricating one here would misrepresent the
-   city.
 
    To fill a remaining slot: drop the file in /public/business/, set `src`,
    flip `status`. The full shot list lives in public/business/README.md.
@@ -187,11 +184,10 @@ export const BIZ_ASSETS = {
 
   coverage: A({
     id: 'coverage-chennai',
-    src: null,
+    src: '/business/delivery/workplace-coverage.png',
     alt: 'The Chennai corporate delivery network Bowled serves',
     ratio: '21/9',
-    status: 'awaiting-photography',
-    brief: 'A Chennai streetscape or skyline establishing the city. Shoot or license properly before use.',
+    status: 'authentic',
   }),
 } satisfies Record<string, BizAsset>
 
